@@ -1,0 +1,17 @@
+import { Injectable } from '@angular/core';
+import { FormArray, FormControl, Validators } from '@angular/forms';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class FormUtilityService {
+
+  constructor() { }
+  pathFormArr(dataArr:Array<any>,formArr:FormArray){
+    formArr.clear()
+    dataArr.forEach(val=>{
+      let valControl=new FormControl(val, [Validators.required])
+      formArr.push(valControl)
+    })
+  }
+}

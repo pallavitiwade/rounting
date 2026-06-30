@@ -1,0 +1,17 @@
+
+
+
+<div class="card">
+    <div class="card-body" *ngIf="productId">
+        <p>The Product is {{productObj.pname}} and is status is <strong> {{productObj.pstatus}}</strong></p>
+    </div>
+    <div class="card-footer">
+        <button 
+        (click)="redirectToEdit()"
+        class="mr-3" mat-raised-button color="primary">Edit</button>
+     <button
+     (click)="OnRemove()"
+     mat-raised-button color="warn">Remove</button>
+
+    </div>
+</div>

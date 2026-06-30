@@ -1,0 +1,12 @@
+// navbar{
+//     background-color: rgb(44, 42, 42);
+// }
+
+
+.navbar-dark .navbar-nav .active>.nav-link,
+.navbar-dark .navbar-nav .nav-link.active,
+.navbar-dark .navbar-nav .show>.nav-link{
+    color:orange;
+}
+
+

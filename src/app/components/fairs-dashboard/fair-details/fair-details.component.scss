@@ -4,14 +4,13 @@
     background-color:#fff ;
 }
 
-
-
 .banner{
     height:300px;
     position:relative;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    overflow:hidden;
 
     img{
         height: 100%;
@@ -28,3 +27,4 @@ figcaption{
 }
 
 }
+

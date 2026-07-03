@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Iproduct } from 'src/app/models/products';
 import { ProductServiceService } from 'src/app/services/product-service.service';
 import { SnackbarService } from 'src/app/services/snackbar.service';
@@ -37,22 +37,25 @@ export class ProductComponent implements OnInit {
     //         // this.productId=this._routes.snapshot.paramMap.get('productId')!
     // console.log(this.productId)
 
-    this._routes.params.subscribe(param => {
+    this._routes.params.subscribe((param:Params)=> {
       console.log(param)
       this.productId = param['productId']
-    })
+    
     if (this.productId) {
       this._productService.fetchProductsById(this.productId)
         .subscribe({
           next: data => {
             this.productObj = data
 
+          },error:err=>{
+            console.log(err)
           }
-
-
+        
         })
     }
-  }
+  
+  })
+}
 
   OnRemove() {
 

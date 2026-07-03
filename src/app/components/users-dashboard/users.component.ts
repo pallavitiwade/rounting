@@ -17,7 +17,7 @@ userArr !:Array<Iuser>
   ) { }
 
   ngOnInit(): void {
-this. getUsers()
+this.getUsers()
   }
 
 

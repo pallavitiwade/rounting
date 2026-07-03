@@ -10,44 +10,41 @@ import { UserFormComponent } from './components/users-dashboard/user-form/user-f
 import { UserDetailsComponent } from './components/users-dashboard/user-details/user-details.component';
 import { PageNotFoundComponent } from './components/page-not-found/page-not-found.component';
 import { FairDetailsComponent } from './components/fairs-dashboard/fair-details/fair-details.component';
+import { AuthComponent } from './components/auth/auth/auth.component';
+import { AuthGaurd } from './services/AuthGaurd';
+import { userRoleGuard } from './services/userRoleGaurd';
 
 
 
 //base_url==http://localhost:4200/
 const routes: Routes = [
+{
+  path:'',
+  component:AuthComponent
 
+},
   {
   path:'home',//http://localhost:4200/home
-  component:HomeComponent
+  component:HomeComponent,
+  title:'Home',
+  canActivate:[AuthGaurd],
+  data:{
+    userRoles:['buyer','admin','superAdmin']
+  }
 },
-{
-  path:'',//http://localhost:4200
-  redirectTo:'home',
-  pathMatch:'full'
-},
-{
-  path:'users',//base_url/users
-  component:UsersComponent,
-  children:[
-  {
-  path:'addUser',//base_url/users >> ADD_MODE
-  component:UserFormComponent
-},
-{
-  path:':userId',//base_url/users/userId
-  component:UserDetailsComponent
-},
-{
-  path:':userId/edit',//base_url/users/123>>EDIT_MODE
-  component:UserFormComponent
-},
-
-  ]
-},
-
+// {
+//   path:'',//http://localhost:4200
+//   redirectTo:'home',
+//   pathMatch:'full'
+// },
 {
   path:'products',//base_url/products
   component:ProductsComponent,
+    title:'Products',
+  canActivate:[AuthGaurd],
+   data:{
+    userRoles:['buyer','admin','superAdmin']
+  },
   children:[
     {
   path:'addproduct',//base_url/products/addProduct
@@ -65,14 +62,45 @@ const routes: Routes = [
   component:ProductFormComponent
 
 },
-
   ]
+},
+
+{
+  path:'users',//base_url/users
+  component:UsersComponent,
+    title:'users',
+  canActivate:[AuthGaurd],
+   data:{
+    userRoles:['admin','superAdmin']
+  },
+  children:[
+  {
+  path:'addUser',//base_url/users >> ADD_MODE
+  component:UserFormComponent,
+},
+{
+  path:':userId',//base_url/users/userId
+  component:UserDetailsComponent,
 
 },
+{
+  path:':userId/edit',//base_url/users/123>>EDIT_MODE
+  component:UserFormComponent,
+
+},
+
+  ]
+},
+
 
 {
   path:'fairs',//base_url/fairs
   component:FairsComponent,
+    title:'fairs',
+  canActivate:[AuthGaurd],
+   data:{
+    userRoles:['superAdmin']
+  },
   children:[
     {
     path:':fairId',

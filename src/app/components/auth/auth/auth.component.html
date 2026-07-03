@@ -1,0 +1,58 @@
+
+<main class="main-auth">
+<ng-container *ngIf="!alreadyHasAccount">
+   <div class="card">
+    <div class="card-body">
+        <h3 class="font-weight-bold">Sign Up</h3>
+        <form [formGroup]="signupForm" class="mb-2" (ngSubmit)="onsignupForm()">
+        <div class="form-group">
+            <label for="emil">Email*</label>
+            <input type="text" formControlName="email" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="password">Password*</label>
+            <input type="text" formControlName="password" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="userRole">UserRole*</label>
+            <select type="text" formControlName="userRole" class="form-control">
+             <option value="buyer">Buyer</option>
+             <option value="admin">Admin</option>
+             <option value="superadmin">SuperAdmin</option>
+                </select>
+        </div>
+        <button mat-raised-button color="primary" class="btn-block">Sign Up</button>
+        </form>
+        <a href="javascript::'" (click)="alreadyHasAccount=true">Already have Account</a>
+    </div>
+   </div>
+
+
+</ng-container>
+<ng-container *ngIf="alreadyHasAccount">
+ <div class="card">
+    <div class="card-body">
+        <h3 class="font-weight-bold">Log In</h3>
+        <form [formGroup]="loginForm" class="mb-2" (ngSubmit)="onLogin()">
+        <div class="form-group">
+            <label for="emil">Email*</label>
+            <input type="text" formControlName="email" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="password">Password*</label>
+            <input type="text" formControlName="password" class="form-control">
+        </div>
+        <button mat-raised-button color="primary" class="btn-block">Log In</button>
+
+        </form>
+        <a href="javascript::'" (click)="alreadyHasAccount=false">Already have Account</a>
+
+        </div>
+        </div>
+
+
+
+
+</ng-container>
+
+</main>

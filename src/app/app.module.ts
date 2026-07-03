@@ -24,7 +24,8 @@ import { MatChipsModule } from '@angular/material/chips';
 import { PageNotFoundComponent } from './components/page-not-found/page-not-found.component';
 import { FairCardComponent } from './components/fairs-dashboard/fair-card/fair-card.component';
 import { FairDetailsComponent } from './components/fairs-dashboard/fair-details/fair-details.component';
-
+import { AuthComponent } from './components/auth/auth/auth.component';
+import { HttpClientModule } from '@angular/common/http'
 
 
 
@@ -46,6 +47,7 @@ import { FairDetailsComponent } from './components/fairs-dashboard/fair-details/
     PageNotFoundComponent,
     FairCardComponent,
     FairDetailsComponent,
+    AuthComponent,
 
 
   ],
@@ -59,7 +61,8 @@ import { FairDetailsComponent } from './components/fairs-dashboard/fair-details/
     MatSnackBarModule,
     MatDialogModule,
     MatCardModule,
-    MatChipsModule
+    MatChipsModule,
+    HttpClientModule
 
 
   ],

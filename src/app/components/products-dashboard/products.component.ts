@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Iproduct } from 'src/app/models/products';
 import { ProductServiceService } from 'src/app/services/product-service.service';
 
@@ -10,7 +11,8 @@ import { ProductServiceService } from 'src/app/services/product-service.service'
 export class ProductsComponent implements OnInit {
 products:Array<Iproduct>=[]
   constructor(
-    private _productService:ProductServiceService
+    private _productService:ProductServiceService,
+    private _router:Router
   ) { }
 
   ngOnInit(): void {

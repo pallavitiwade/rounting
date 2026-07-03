@@ -2,10 +2,10 @@
 
 
 <div class="row">
-    <div class="col-12 text-right mb-4">
+    <div class="col-md-12 text-right">
         <button
         routerLink="addUser"
-        mat-raised-button color="primary">Add User</button>
+        mat-raised-button color="primary" class="mb-4" type="button">Add User</button>
     </div>
 
 
@@ -13,7 +13,7 @@
         <ul class="list-group">
             <li
             [routerLink]="[user.userId]"
-            [queryParams]="{userRole:user.userRole}"
+            [queryParams]="{ur:user.userRole}"
             routerLinkActive="active"
             *ngFor="let user of userArr"
             class="list-group-item">
@@ -29,7 +29,6 @@
         </ul>
     </div>
     <div class="col-md-8">
-        users_details
         <router-outlet></router-outlet>
     </div>
 </div>

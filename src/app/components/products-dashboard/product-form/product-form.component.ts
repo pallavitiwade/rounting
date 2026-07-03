@@ -35,7 +35,14 @@ disableSubBtn:boolean=false
   ngOnInit(): void {
     this.createProductForm()
     this.patchProductData()
-        this._routes.queryParams
+       this.canReturnHandler()
+
+   
+
+  }
+
+canReturnHandler(){
+   this._routes.queryParams
     .subscribe(res=>{
       if(res['cr']==0){
         this.productForm.disable()
@@ -47,9 +54,8 @@ disableSubBtn:boolean=false
       }
     })
 
-   
+}
 
-  }
 
 createProductForm(){
   this.productForm=new FormGroup({

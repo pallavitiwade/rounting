@@ -9,7 +9,7 @@
       <li 
       [routerLinkActiveOptions]="{exact:true}"
       routerLinkActive="active"
-      class="nav-item">
+      class="nav-item active">
         <a class="nav-link" routerLink="home">Home <span class="sr-only">(current)</span></a>
       </li>
       <li routerLinkActive="active" class="nav-item">
@@ -24,6 +24,9 @@
   
       
     </ul>
+    <button
+    (click)="onLogOut()"
+    mat-raised-button color="warn">LogOut</button>
    
   </div>
 </nav>

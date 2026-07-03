@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Iuser } from 'src/app/models/user';
 import { SnackbarService } from 'src/app/services/snackbar.service';
 import { UserServiceService } from 'src/app/services/user-service.service';
@@ -12,10 +13,13 @@ import { UserServiceService } from 'src/app/services/user-service.service';
 export class UserDetailsComponent implements OnInit {
 userDetails !:Iuser
 userId !:string
+
   constructor(
     private _routes:ActivatedRoute,
     private _usersService:UserServiceService,
-      private _snackBar:SnackbarService 
+      private _snackBar:SnackbarService,
+      private _matDialog:MatDialog,
+      private _router:Router
     
   ) { }
 
@@ -24,7 +28,9 @@ userId !:string
   }
 
   fetchDetails(){
-    this.userId=this._routes.snapshot.paramMap.get('userId')!
+    this._routes.params.subscribe((param:Params)=>{
+      this.userId=param['userId']
+
     if(this.userId){
       this._usersService.fetchUserById(this.userId)
       .subscribe({
@@ -32,10 +38,16 @@ userId !:string
           this.userDetails=data
         },
         error:err=>{
+          console.log(err)
          
         }
       })
     }
+
+    })
+  }
+  
+
   }
 
-}
+

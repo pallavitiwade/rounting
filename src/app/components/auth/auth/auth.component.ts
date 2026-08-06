@@ -17,8 +17,8 @@ signupForm!:FormGroup;
 
   constructor(
     private _authservice:AuthService,
-     private _snackBar:SnackbarService,
-           private _router:Router
+    private _snackBar:SnackbarService,
+    private _router:Router
      
     
   ) { }
@@ -27,8 +27,6 @@ signupForm!:FormGroup;
     this.createSignForm()
     this.createLogInForm()
     this.onLogin()
-
-
   }
 
   createSignForm(){
@@ -84,7 +82,6 @@ signupForm!:FormGroup;
         error:err=>{
           console.log(err)
           this._snackBar.openSnackBar(err.error.message)
-
         }
       })
 

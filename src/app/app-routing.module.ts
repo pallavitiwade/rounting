@@ -27,7 +27,7 @@ const routes: Routes = [
   path:'home',//http://localhost:4200/home
   component:HomeComponent,
   title:'Home',
-  canActivate:[AuthGaurd],
+  canActivate:[AuthGaurd,userRoleGuard],
   data:{
     userRoles:['buyer','admin','superAdmin']
   }
@@ -41,7 +41,7 @@ const routes: Routes = [
   path:'products',//base_url/products
   component:ProductsComponent,
     title:'Products',
-  canActivate:[AuthGaurd],
+  canActivate:[AuthGaurd,userRoleGuard],
    data:{
     userRoles:['buyer','admin','superAdmin']
   },
@@ -69,7 +69,7 @@ const routes: Routes = [
   path:'users',//base_url/users
   component:UsersComponent,
     title:'users',
-  canActivate:[AuthGaurd],
+  canActivate:[AuthGaurd,userRoleGuard],
    data:{
     userRoles:['admin','superAdmin']
   },
@@ -97,7 +97,7 @@ const routes: Routes = [
   path:'fairs',//base_url/fairs
   component:FairsComponent,
     title:'fairs',
-  canActivate:[AuthGaurd],
+  canActivate:[AuthGaurd,userRoleGuard],
    data:{
     userRoles:['superAdmin']
   },
